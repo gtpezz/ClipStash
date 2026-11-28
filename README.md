@@ -1,59 +1,127 @@
-# Welcome to Your New Wails3 Project!
+# ClipStash 📋
 
-Congratulations on generating your Wails3 application! This README will guide you through the next steps to get your project up and running.
+![Go](https://shields.io)
+![Wails](https://shields.io)
+![React](https://shields.io)
 
-## Getting Started
+*[Русская версия](README.ru.md)*
 
-1. Navigate to your project directory in the terminal.
+A lightweight, fast desktop clipboard history manager built with **Go**, **Wails v3**, and **React**.
 
-2. To run your application in development mode, use the following command:
+ClipStash runs silently in your system tray, captures copied text snippets in the background, and lets you quickly search, pin, and restore them to your clipboard with a single click or global shortcut.
 
-   ```
-   wails3 dev
-   ```
+---
 
-   This will start your application and enable hot-reloading for both frontend and backend changes.
+## ✨ Features
 
-3. To build your application for production, use:
+- **Background Clipboard Monitoring:** Automatically captures copied text and bumps duplicate entries to the top of the list instead of cluttering history.
+- **Pin Important Snippets:** Keep frequently used commands, links, or templates pinned at the top so they never get evicted when the history limit is reached.
+- **Instant Search:** Real-time, case-insensitive filtering across your saved snippets.
+- **Incognito Mode (Pause):** Temporarily pause clipboard tracking from the UI or system tray menu when copying passwords or sensitive data.
+- **Quick Access UX:** Summon the frameless window from anywhere via the `Alt + V` global shortcut, with automatic hiding on focus loss.
+- **Local Persistence:** Automatically saves and restores clipboard history via a local JSON file in the user's OS config directory (`os.UserConfigDir()`).
 
-   ```
-   wails3 build
-   ```
+---
 
-   This will create a production-ready executable in the `build` directory.
+## 🛠 Tech Stack
 
-## Exploring Wails3 Features
+- **Backend:** Go, [Wails v3](https://wails.io) (Services, Events, System Tray, Global Shortcuts, Application Lifecycle)
+- **Frontend:** React, Vite, CSS3
 
-Now that you have your project set up, it's time to explore the features that Wails3 offers:
+---
 
-1. **Check out the examples**: The best way to learn is by example. Visit the `examples` directory in the `v3/examples` directory to see various sample applications.
+## 🚀 Getting Started
 
-2. **Run an example**: To run any of the examples, navigate to the example's directory and use:
+### Prerequisites
+- [Go](https://go.dev) (1.21+)
+- [Node.js](https://nodejs.org) (18+)
+- [Wails v3 CLI](https://wails.io):
+  ```bash
+  go install ://github.com
+  ```
 
-   ```
-   go run .
-   ```
+### Development Mode (with Hot Reload)
+```bash
+wails3 dev
+```
 
-   Note: Some examples may be under development during the alpha phase.
+### Production Build
+```bash
+wails3 build
+```
+The compiled binary will be generated in the `bin/` (or `build/bin/`) directory.
 
-3. **Explore the documentation**: Visit the [Wails3 documentation](https://v3.wails.io/) for in-depth guides and API references.
+---
 
-4. **Join the community**: Have questions or want to share your progress? Join the [Wails Discord](https://discord.gg/JDdSxwjhGf) or visit the [Wails discussions on GitHub](https://github.com/wailsapp/wails/discussions).
+## 🏗 Project Architecture
 
-## Project Structure
+- `main.go` — Application entry point, frameless window configuration, system tray setup, global shortcuts, and event listeners.
+- `backend/models/` — Core data structures (`ClipItem`).
+- `backend/services/` — Decoupled business logic utilizing Wails v3 service lifecycle hooks (`ServiceStartup` / `ServiceShutdown`):
+  - `ClipboardService` — Background worker polling system clipboard changes and preventing self-copy loops.
+  - `StorageService` — Thread-safe in-memory store (`sync.RWMutex`), search/pin filtering, and JSON disk persistence.
+- `frontend/` — React user interface.
 
-Take a moment to familiarize yourself with your project structure:
+# ClipStash 📋
 
-- `frontend/`: Contains your frontend code (HTML, CSS, JavaScript/TypeScript)
-- `main.go`: The entry point of your Go backend
-- `app.go`: Define your application structure and methods here
-- `wails.json`: Configuration file for your Wails project
+![Go](https://shields.io)
+![Wails](https://shields.io)
+![React](https://shields.io)
 
-## Next Steps
+*[English version](README.md)*
 
-1. Modify the frontend in the `frontend/` directory to create your desired UI.
-2. Add backend functionality in `main.go`.
-3. Use `wails3 dev` to see your changes in real-time.
-4. When ready, build your application with `wails3 build`.
+Лёгкий и быстрый менеджер истории буфера обмена для десктопа, написанный на **Go**, **Wails v3** и **React**.
 
-Happy coding with Wails3! If you encounter any issues or have questions, don't hesitate to consult the documentation or reach out to the Wails community.
+Приложение работает в фоновом режиме в системном трее, автоматически сохраняет скопированные текстовые фрагменты и позволяет мгновенно находить, закреплять и возвращать их в буфер обмена по клику или горячей клавише.
+
+---
+
+## ✨ Возможности
+
+- **Автоматический перехват:** Фоновое отслеживание буфера обмена с умным «всплытием» дубликатов наверх списка.
+- **Закрепление сниппетов (Pin):** Важные шаблоны, команды и ссылки можно закрепить — они всегда остаются сверху и не удаляются при переполнении лимита.
+- **Мгновенный поиск:** Фильтрация истории в реальном времени без учёта регистра.
+- **Режим инкогнито (Пауза):** Быстрая приостановка записи (из интерфейса или меню трея) при работе с паролями и чувствительными данными.
+- **Быстрый доступ:** Вызов окна без рамок из любого места по глобальной горячей клавише `Alt + V`, автоскрытие при потере фокуса.
+- **Локальное хранение:** История автоматически сохраняется и восстанавливается из JSON-файла в системной директории конфигурации пользователя (`os.UserConfigDir()`).
+
+---
+
+## 🛠 Технологический стек
+
+- **Backend:** Go, [Wails v3](https://wails.io) (Services, Events, System Tray, Global Shortcuts, Application Lifecycle)
+- **Frontend:** React, Vite, CSS3
+
+---
+
+## 🚀 Запуск и сборка
+
+### Требования
+- [Go](https://go.dev) (1.21+)
+- [Node.js](https://nodejs.org) (18+)
+- [Wails v3 CLI](https://wails.io):
+  ```bash
+  go install ://github.com
+  ```
+
+### Режим разработки (с Hot Reload)
+```bash
+wails3 dev
+```
+
+### Сборка готового приложения
+```bash
+wails3 build
+```
+Собранный исполняемый файл появится в директории `bin/` (или `build/bin/`).
+
+---
+
+## 🏗 Архитектура проекта
+
+- `main.go` — точка входа, настройка безрамочного окна, системного трея, глобальных шорткатов и подписка на события.
+- `backend/models/` — модели данных (`ClipItem`).
+- `backend/services/` — бизнес-логика, разделённая на два сервиса с управлением жизненным циклом (`ServiceStartup` / `ServiceShutdown`):
+  - `ClipboardService` — фоновый воркер чтения буфера обмена и защита от дублирования при вставке.
+  - `StorageService` — потокобезопасное хранилище в памяти (`sync.RWMutex`), фильтрация и персистентность в JSON.
+- `frontend/` — пользовательский интерфейс на React.
