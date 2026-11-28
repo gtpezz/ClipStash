@@ -72,13 +72,18 @@ func main() {
 		URL:              "/",
 	})
 
-	app.GlobalShortcut.Register("Alt+V", func() {
-		if mainWindow.IsVisible() {
-			mainWindow.Hide()
-			return
+	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(event *application.ApplicationEvent) {
+		err := app.GlobalShortcut.Register("Alt+V", func() {
+			if mainWindow.IsVisible() {
+				mainWindow.Hide()
+				return
+			}
+			mainWindow.Show()
+			mainWindow.Focus()
+		})
+		if err != nil {
+			log.Println("Ошибка регистрации хоткея:", err)
 		}
-		mainWindow.Show()
-		mainWindow.Focus()
 	})
 
 	mainWindow.RegisterHook(events.Common.WindowClosing, func(event *application.WindowEvent) {
