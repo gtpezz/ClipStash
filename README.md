@@ -1,8 +1,8 @@
 # ClipStash 📋
 
-![Go](https://shields.io)
-![Wails](https://shields.io)
-![React](https://shields.io)
+![Go](https://go.dev/)
+![Wails](https://v3.wails.io/)
+![React](https://react.dev/)
 
 **Language / Язык:** [English](#-english) | [Русский](#-русский)
 
